@@ -1,0 +1,6 @@
+import { useState } from 'react';import { Paper,Typography,Chip,Button } from '@mui/material';
+const STORAGE='srckit-uptime-history';
+export default function UptimeHistory(){const[items,setItems]=useState<{url:string;status:number;duration:number;time:number}[]>(()=>{try{return JSON.parse(localStorage.getItem(STORAGE)||'[]');}catch{return[];}});
+if(items.length===0)return<div className="p-4 max-w-3xl mx-auto"><Paper variant="outlined" className="p-8 text-center"><Typography color="text.secondary">No uptime checks recorded yet. Run checks in the <strong>Monitor</strong> tab.</Typography></Paper></div>;
+return(<div className="p-4 max-w-3xl mx-auto"><div className="flex items-center justify-between mb-4"><Typography variant="h5" sx={{fontWeight:600}}>History</Typography><Button variant="text" size="small" onClick={()=>{localStorage.removeItem(STORAGE);setItems([]);}}>Clear</Button></div>
+<div className="space-y-1">{items.slice(0,50).map((r,i)=><Paper key={i} variant="outlined" className="p-2 flex items-center gap-2"><Chip label={r.status} size="small" color={r.status<400?'success':'error'}/><span className="font-mono text-sm">{r.url}</span><Chip label={`${r.duration}ms`} size="small" variant="outlined"/><span className="text-xs text-gray-400">{new Date(r.time).toLocaleString()}</span></Paper>)}</div></div>);}
